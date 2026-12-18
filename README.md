@@ -8,7 +8,7 @@
 
 ## 🌟 Gambaran Proyek
 
-Proyek ini merupakan implementasi antarmuka (**Front-End Admin Panel**) untuk **Sistem Informasi Akademik Sekolah (SIAKAD)** berbasis *Client-Side Programming murni* (HTML5, CSS3, dan Vanilla JavaScript) tanpa dependensi server back-end.
+Proyek ini merupakan implementasi **Sistem Informasi Akademik Sekolah (SIAKAD)** lengkap dengan **backend Node.js + Express** dan **database SQLite** (`node:sqlite` bawaan Node.js, tanpa modul native tambahan). Front-end tetap HTML5, CSS3, dan Vanilla JavaScript, kini terhubung ke backend via REST API dengan autentikasi sesi dan akses berbasis role (Admin, Guru, Siswa, Orang Tua).
 
 Aplikasi mengusung tema estetika **Glassmorphism**, yang dicirikan dengan kartu panel transparan bertekstur kaca (`backdrop-filter: blur()`), border tipis elegan, pencahayaan glow modern, serta layout responsif yang ramah perangkat seluler.
 
@@ -47,11 +47,18 @@ D:\siakad-admin/
 
 ### 1. Halaman Login (`index.html`)
 - Kartu otentikasi Glassmorphic dengan orbs ambient beranimasi di latar belakang.
-- Validasi input client-side.
+- Autentikasi sungguhan ke backend (`POST /api/auth/login`), password di-hash (`scrypt`), sesi via cookie.
 - Fitur *Show/Hide Password* interaktif.
-- **Kredensial Demo Penguji / Dosen:**
-  - **Username:** `admin`
-  - **Password:** `password123`
+- **4 Akun Demo (satu per role):**
+  - **Admin** &mdash; `admin` / `password123` &mdash; akses penuh.
+  - **Guru** &mdash; `198503152010011002` / `guru123` &mdash; lihat data siswa/kelas, edit nilai, tidak bisa hapus data master.
+  - **Siswa** &mdash; `0051234501` / `siswa123` &mdash; hanya lihat rapor nilai miliknya sendiri.
+  - **Orang Tua** &mdash; `orangtua1` / `ortu123` &mdash; lihat rapor & presensi 2 anak demo (siblings).
+
+### Fitur Pembeda
+- **Early Warning System** &mdash; siswa otomatis ditandai "Perlu Perhatian" di dashboard Guru/Admin dan Portal Orang Tua jika nilai di bawah KKM atau alpa &ge;3x dalam 30 hari.
+- **Log Aktivitas** &mdash; audit trail login/logout dan semua perubahan data, halaman khusus Admin (`pages/log-aktivitas.html`).
+- **Verifikasi Rapor via QR Code** &mdash; setiap cetak rapor membuat token verifikasi unik; siapa pun bisa memindai QR dan membuka `verify.html?token=...` tanpa login untuk memastikan rapor asli.
 
 ### 2. Dashboard (`pages/dashboard.html`)
 - 4 Kartu Statistik Dinamis (Total Siswa, Tenaga Pendidik, Rombel Aktif, Rata-rata Kehadiran).
@@ -86,9 +93,11 @@ D:\siakad-admin/
 
 ## 💻 Cara Menjalankan Proyek di Komputer Lokal
 
-1. Buka folder `D:\siakad-admin`.
-2. Klik dua kali pada file `index.html` untuk langsung membukanya di browser (Google Chrome, Microsoft Edge, Firefox, dll).
-3. Atau buka folder `D:\siakad-admin` menggunakan **VS Code**, lalu klik kanan pada `index.html` dan pilih **"Open with Live Server"**.
+1. Pastikan Node.js v22+ terpasang.
+2. Jalankan `npm install` di folder proyek untuk memasang dependensi (`express`, `express-session`, `supertest`).
+3. Jalankan `npm start` &mdash; server backend otomatis membuat & mengisi database SQLite (`server/data/siakad.db`) saat pertama kali dijalankan.
+4. Buka `http://localhost:3000` di browser dan login dengan salah satu akun demo di atas.
+5. Jalankan `npm test` untuk menjalankan seluruh test suite backend (`node --test`).
 
 ---
 

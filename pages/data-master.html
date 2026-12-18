@@ -6,15 +6,10 @@
   <title>Data Siswa - SIAKAD Admin Panel</title>
   <!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261218j-hidebtn">
 </head>
 <body>
-  <!-- Ambient Background Orbs -->
-  <div class="bg-glow-orb orb-1"></div>
-  <div class="bg-glow-orb orb-2"></div>
-  <div class="bg-glow-orb orb-3"></div>
-
-  <div class="app-layout">
+<div class="app-layout">
     <!-- =====================================================================
          SIDEBAR NAVIGATION
          ===================================================================== -->
@@ -84,8 +79,26 @@
             <span>Laporan & Rapor</span>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="pengampu.html" class="nav-link">
+            <i class="fa-solid fa-chalkboard"></i>
+            <span>Penugasan Mengajar</span>
+          </a>
+        </li>
 
         <li class="menu-category">Sistem</li>
+        <li class="nav-item">
+          <a href="data-user.html" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>Manajemen Akun</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="log-aktivitas.html" class="nav-link">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Log Aktivitas</span>
+          </a>
+        </li>
         <li class="nav-item">
           <a href="../index.html" class="nav-link" id="btnLogout">
             <i class="fa-solid fa-right-from-bracket"></i>
@@ -123,7 +136,7 @@
 
         <div class="header-right">
           <div class="header-actions">
-            <a href="form.html" class="btn btn-primary btn-sm">
+            <a href="form.html" class="btn btn-primary btn-sm" id="btnTambahBaruHeader">
               <i class="fa-solid fa-plus"></i> Tambah Baru
             </a>
             <a href="../index.html" class="btn-icon-action" title="Keluar">
@@ -141,7 +154,7 @@
             <p>Kelola basis data siswa, rombel belajar, status akademik, dan kontak wali.</p>
           </div>
           <div class="page-actions">
-            <a href="form.html" class="btn btn-primary">
+            <a href="form.html" class="btn btn-primary" id="btnTambahSiswaBaru">
               <i class="fa-solid fa-user-plus"></i> Tambah Siswa Baru
             </a>
             <button class="btn btn-secondary" onclick="window.print()">
@@ -315,8 +328,28 @@
     </div>
   </div>
 
+  <!-- Modal Edit Nilai (khusus role Guru, tidak bisa hapus/ubah data master siswa) -->
+  <div class="modal-overlay" id="nilaiModal">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square" style="color: var(--accent-cyan);"></i> Edit Nilai <span id="nilaiModalSiswaNama"></span></h3>
+        <button class="modal-close" id="btnCancelNilai">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="nilaiModalList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelNilai">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnSimpanNilai">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/data-master.js"></script>
+  <script src="../assets/js/api.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/main.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/data-master.js?v=20261218j-hidebtn"></script>
 </body>
 </html>

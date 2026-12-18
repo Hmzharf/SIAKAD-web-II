@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Aktivitas - SIAKAD Admin Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261218j-hidebtn">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h2>SIAKAD SMK</h2>
+          <span>Admin Portal</span>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Menu Utama</li>
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Master Data</li>
+        <li class="nav-item">
+          <a href="data-master.html" class="nav-link">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>Data Siswa</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="data-guru.html" class="nav-link">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Data Guru</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="data-kelas.html" class="nav-link">
+            <i class="fa-solid fa-school"></i>
+            <span>Data Kelas</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Akademik & Penilaian</li>
+        <li class="nav-item">
+          <a href="laporan.html" class="nav-link">
+            <i class="fa-solid fa-file-invoice"></i>
+            <span>Laporan & Rapor</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="pengampu.html" class="nav-link">
+            <i class="fa-solid fa-chalkboard"></i>
+            <span>Penugasan Mengajar</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Sistem & Pengaturan</li>
+        <li class="nav-item">
+          <a href="data-user.html" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>Manajemen Akun</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="log-aktivitas.html" class="nav-link active">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Log Aktivitas</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link" id="btnLogout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Keluar Sistem</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar">AD</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button class="btn-sidebar-toggle" id="sidebarToggleBtn" title="Buka/Tutup Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="academic-badge">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>T.A 2026/2027 &bull; Semester Ganjil</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-actions">
+            <a href="../index.html" class="btn-icon-action" title="Keluar">
+              <i class="fa-solid fa-power-off"></i>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Log Aktivitas Sistem</h1>
+            <p>Riwayat login, logout, dan perubahan data pada SIAKAD.</p>
+          </div>
+          <div class="page-actions">
+            <input type="text" id="searchLogInput" class="form-control" placeholder="Cari username atau aksi..." style="max-width: 260px;">
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding: 0; overflow: hidden;">
+          <div class="table-responsive" style="padding: 12px 24px 24px;">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Username</th>
+                  <th>Aksi</th>
+                  <th>Deskripsi</th>
+                </tr>
+              </thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="main-footer">
+        <div>&copy; 2026 <strong>SIAKAD SMK Unggul</strong> - Sistem Informasi Akademik Sekolah.</div>
+        <div>Log Aktivitas</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/main.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/log-aktivitas.js?v=20261218j-hidebtn"></script>
+</body>
+</html>

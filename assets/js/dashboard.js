@@ -3,24 +3,31 @@
  * Integrasi Chart.js untuk visualisasi grafik client-side & sinkronisasi data statistik
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Update Counter Statistik dari LocalStorage
-  updateDashboardStats();
+onReady(async () => {
+  if (!window.currentUser) return;
+
+  // 1. Update Counter Statistik dari API backend
+  await updateDashboardStats();
+  await renderEarlyWarningPanel();
 
   // 2. Inisialisasi Chart.js
   initAttendanceChart();
   initGradeDistributionChart();
 });
 
-function updateDashboardStats() {
-  const students = getStudentsData();
-  const teachers = getTeachersData();
-  const classes = getClassesData();
+async function updateDashboardStats() {
+  const [students, teachers, classes, presensi] = await Promise.all([
+    apiGet("/api/siswa"),
+    apiGet("/api/guru"),
+    apiGet("/api/kelas"),
+    apiGet("/api/presensi")
+  ]);
 
   const totalStudentsEl = document.getElementById("statTotalStudents");
   const activeStudentsEl = document.getElementById("statActiveStudents");
   const totalTeachersEl = document.getElementById("statTotalTeachers");
   const totalClassesEl = document.getElementById("statTotalClasses");
+  const avgAttendanceEl = document.getElementById("statAvgAttendance");
 
   if (totalStudentsEl) {
     totalStudentsEl.textContent = students.length;
@@ -38,6 +45,41 @@ function updateDashboardStats() {
   if (totalClassesEl) {
     totalClassesEl.textContent = classes.length;
   }
+
+  if (avgAttendanceEl) {
+    const hadirCount = presensi.filter(p => p.status === "Hadir").length;
+    const rate = presensi.length > 0 ? (hadirCount / presensi.length) * 100 : 0;
+    avgAttendanceEl.textContent = `${rate.toFixed(1)}%`;
+  }
+}
+
+const EARLY_WARNING_LABELS = {
+  nilai_di_bawah_kkm: "Nilai di bawah KKM",
+  alpa_berlebih: "Alpa berlebih (≥ 3x dalam 30 hari)"
+};
+
+async function renderEarlyWarningPanel() {
+  const panel = document.getElementById("earlyWarningPanel");
+  const list = document.getElementById("earlyWarningList");
+  if (!panel || !list) return;
+
+  let flagged = [];
+  try {
+    flagged = await apiGet("/api/nilai/early-warning");
+  } catch (e) {
+    return;
+  }
+
+  if (!flagged.length) {
+    panel.style.display = "none";
+    return;
+  }
+
+  list.innerHTML = flagged.map(f => {
+    const reasons = f.reasons.map(r => EARLY_WARNING_LABELS[r] || r).join(", ");
+    return `<div class="early-warning-item"><strong>${f.nama}</strong> &mdash; ${reasons}</div>`;
+  }).join("");
+  panel.style.display = "block";
 }
 
 // Grafik 1: Tren Rata-rata Kehadiran Siswa (Line Chart)

@@ -1,19 +1,26 @@
 /**
  * SIAKAD ADMIN PANEL - DATA GURU SCRIPT
- * CRUD Interaktif Data Pendidik Client-Side (Search, Filter, Modal Tambah, Edit, Hapus dengan LocalStorage)
+ * CRUD via REST API backend (SQLite). Halaman ini khusus admin.
  */
 
-let currentDeleteTeacherId = null;
+let currentDeleteTeacherNip = null;
+let allTeachersCache = [];
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderTeacherTable();
+onReady(async () => {
+  if (!window.currentUser) return;
+  await loadAndRenderTeachers();
   setupTeacherFilters();
   setupTeacherModals();
 });
 
+async function loadAndRenderTeachers() {
+  allTeachersCache = await apiGet("/api/guru");
+  renderTeacherTable(allTeachersCache);
+}
+
 // Render Data Tabel Guru
-function renderTeacherTable(dataToRender = null) {
-  const teachers = dataToRender || getTeachersData();
+function renderTeacherTable(dataToRender) {
+  const teachers = dataToRender || allTeachersCache;
   const tableBody = document.getElementById("teacherTableBody");
   const totalCountEl = document.getElementById("totalTeacherCount");
 
@@ -56,32 +63,32 @@ function renderTeacherTable(dataToRender = null) {
 
     return `
       <tr>
-        <td style="font-weight: 600; color: var(--text-muted); width: 40px;">${index + 1}</td>
-        <td>
+        <td data-label="No" style="font-weight: 600; color: var(--text-muted); width: 40px;">${index + 1}</td>
+        <td data-label="Profil Pendidik">
           <div class="student-meta">
-            <div class="student-meta-avatar" style="background: linear-gradient(135deg, #06d6a0, #4361ee);">${initials}</div>
+            <div class="student-meta-avatar">${initials}</div>
             <div>
               <div class="student-name">${escapeHtml(teacher.nama)}</div>
               <div class="student-nisn">NIP: ${escapeHtml(teacher.nip)}</div>
             </div>
           </div>
         </td>
-        <td>${genderBadge}</td>
-        <td>
+        <td data-label="L/P">${genderBadge}</td>
+        <td data-label="Mata Pelajaran & Email">
           <div style="font-weight: 600; color: #fff;">${escapeHtml(teacher.mapel)}</div>
           <div style="font-size: 11.5px; color: var(--text-muted);"><i class="fa-regular fa-envelope"></i> ${escapeHtml(teacher.email || "-")}</div>
         </td>
-        <td>
+        <td data-label="No. Telepon / WA">
           <i class="fa-solid fa-phone" style="font-size: 11px; margin-right: 6px; color: var(--accent-cyan);"></i>
           ${escapeHtml(teacher.no_hp || "-")}
         </td>
-        <td>${statusBadge}</td>
-        <td>
+        <td data-label="Status">${statusBadge}</td>
+        <td data-label="Aksi">
           <div class="action-buttons">
-            <button class="btn-action edit" title="Edit Data Guru" onclick="openEditTeacherModal('${teacher.id}')">
+            <button class="btn-action edit" title="Edit Data Guru" onclick="openEditTeacherModal('${teacher.nip}')">
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
-            <button class="btn-action delete" title="Hapus Data Guru" onclick="confirmDeleteTeacher('${teacher.id}')">
+            <button class="btn-action delete" title="Hapus Data Guru" onclick="confirmDeleteTeacher('${teacher.nip}')">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
@@ -100,11 +107,9 @@ function setupTeacherFilters() {
     const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
     const selectedStatus = filterStatus ? filterStatus.value : "";
 
-    const allTeachers = getTeachersData();
-
-    const filtered = allTeachers.filter(teacher => {
-      const matchQuery = teacher.nama.toLowerCase().includes(query) || 
-                         teacher.nip.includes(query) || 
+    const filtered = allTeachersCache.filter(teacher => {
+      const matchQuery = teacher.nama.toLowerCase().includes(query) ||
+                         teacher.nip.includes(query) ||
                          teacher.mapel.toLowerCase().includes(query);
       const matchStatus = !selectedStatus || teacher.status === selectedStatus;
       return matchQuery && matchStatus;
@@ -139,7 +144,7 @@ function setupTeacherModals() {
   }
 
   if (addForm) {
-    addForm.addEventListener("submit", (e) => {
+    addForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nip = document.getElementById("addNip").value.trim();
       const nama = document.getElementById("addNama").value.trim();
@@ -154,24 +159,14 @@ function setupTeacherModals() {
         return;
       }
 
-      const newTeacher = {
-        id: "TCH-" + Date.now().toString().slice(-4),
-        nip,
-        nama,
-        gender,
-        mapel,
-        no_hp,
+      await apiPost("/api/guru", {
+        nip, nama, gender, mapel, no_hp,
         email: email || `${nama.toLowerCase().replace(/[^a-z]/g, "")}@smkunggul.sch.id`,
-        status,
-        kepegawaian: "Aktif"
-      };
-
-      const teachers = getTeachersData();
-      teachers.unshift(newTeacher);
-      saveTeachersData(teachers);
+        status, kepegawaian: "Aktif"
+      });
 
       addModal.classList.remove("active");
-      renderTeacherTable();
+      await loadAndRenderTeachers();
       showToast("Data Guru baru berhasil ditambahkan!", "success");
     });
   }
@@ -184,19 +179,17 @@ function setupTeacherModals() {
   if (btnCancelDelete && deleteModal) {
     btnCancelDelete.addEventListener("click", () => {
       deleteModal.classList.remove("active");
-      currentDeleteTeacherId = null;
+      currentDeleteTeacherNip = null;
     });
   }
 
   if (btnConfirmDelete && deleteModal) {
-    btnConfirmDelete.addEventListener("click", () => {
-      if (currentDeleteTeacherId) {
-        let teachers = getTeachersData();
-        teachers = teachers.filter(t => t.id !== currentDeleteTeacherId);
-        saveTeachersData(teachers);
+    btnConfirmDelete.addEventListener("click", async () => {
+      if (currentDeleteTeacherNip) {
+        await apiDelete(`/api/guru/${currentDeleteTeacherNip}`);
         deleteModal.classList.remove("active");
-        currentDeleteTeacherId = null;
-        renderTeacherTable();
+        currentDeleteTeacherNip = null;
+        await loadAndRenderTeachers();
         showToast("Data guru berhasil dihapus dari sistem.", "danger");
       }
     });
@@ -214,10 +207,9 @@ function setupTeacherModals() {
   }
 
   if (editForm) {
-    editForm.addEventListener("submit", (e) => {
+    editForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = document.getElementById("editTeacherId").value;
-      const nip = document.getElementById("editTeacherNip").value.trim();
+      const nip = document.getElementById("editTeacherId").value;
       const nama = document.getElementById("editTeacherNama").value.trim();
       const gender = document.getElementById("editTeacherGender").value;
       const mapel = document.getElementById("editTeacherMapel").value.trim();
@@ -225,35 +217,21 @@ function setupTeacherModals() {
       const email = document.getElementById("editTeacherEmail").value.trim();
       const status = document.getElementById("editTeacherStatus").value;
 
-      let teachers = getTeachersData();
-      const index = teachers.findIndex(t => t.id === id);
-      if (index !== -1) {
-        teachers[index] = {
-          ...teachers[index],
-          nip,
-          nama,
-          gender,
-          mapel,
-          no_hp,
-          email,
-          status
-        };
-        saveTeachersData(teachers);
-        editModal.classList.remove("active");
-        renderTeacherTable();
-        showToast("Data guru berhasil diperbarui!", "success");
-      }
+      const existing = allTeachersCache.find(t => t.nip === nip) || {};
+      await apiPut(`/api/guru/${nip}`, { nama, gender, mapel, no_hp, email, status, kepegawaian: existing.kepegawaian || "Aktif" });
+      editModal.classList.remove("active");
+      await loadAndRenderTeachers();
+      showToast("Data guru berhasil diperbarui!", "success");
     });
   }
 }
 
 // Buka Modal Hapus Guru
-function confirmDeleteTeacher(id) {
-  const teachers = getTeachersData();
-  const teacher = teachers.find(t => t.id === id);
+function confirmDeleteTeacher(nip) {
+  const teacher = allTeachersCache.find(t => t.nip === nip);
   if (!teacher) return;
 
-  currentDeleteTeacherId = id;
+  currentDeleteTeacherNip = nip;
   const deleteTargetName = document.getElementById("deleteTeacherTargetName");
   if (deleteTargetName) {
     deleteTargetName.textContent = `${teacher.nama} (${teacher.nip})`;
@@ -266,12 +244,11 @@ function confirmDeleteTeacher(id) {
 }
 
 // Buka Modal Edit Guru
-function openEditTeacherModal(id) {
-  const teachers = getTeachersData();
-  const teacher = teachers.find(t => t.id === id);
+function openEditTeacherModal(nip) {
+  const teacher = allTeachersCache.find(t => t.nip === nip);
   if (!teacher) return;
 
-  document.getElementById("editTeacherId").value = teacher.id;
+  document.getElementById("editTeacherId").value = teacher.nip;
   document.getElementById("editTeacherNip").value = teacher.nip;
   document.getElementById("editTeacherNama").value = teacher.nama;
   document.getElementById("editTeacherGender").value = teacher.gender || "L";

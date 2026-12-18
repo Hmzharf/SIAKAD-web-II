@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Rapor - SIAKAD</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218j-hidebtn">
+</head>
+<body class="login-body">
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;">
+    <div class="glass-card" id="verifyCard" style="max-width: 420px; width: 100%; text-align: center; padding: 40px 32px;">
+      <div id="verifyIcon" style="font-size: 56px; margin-bottom: 16px;"></div>
+      <h2 id="verifyTitle" style="font-size: 20px; margin-bottom: 8px;"></h2>
+      <div id="verifyDetail" style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;"></div>
+    </div>
+  </div>
+
+  <script>
+    async function runVerification() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("token");
+      const iconEl = document.getElementById("verifyIcon");
+      const titleEl = document.getElementById("verifyTitle");
+      const detailEl = document.getElementById("verifyDetail");
+
+      if (!token) {
+        iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color: var(--accent-danger);"></i>';
+        titleEl.textContent = "Token tidak ditemukan";
+        detailEl.textContent = "Tautan verifikasi ini tidak lengkap.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/verifikasi/${encodeURIComponent(token)}`);
+        const data = await res.json();
+
+        if (data.valid) {
+          iconEl.innerHTML = '<i class="fa-solid fa-circle-check" style="color: var(--accent-success);"></i>';
+          titleEl.textContent = "Rapor Valid";
+          detailEl.innerHTML = `
+            <div><strong>${escapeHtmlVerify(data.nama)}</strong></div>
+            <div>${escapeHtmlVerify(data.kelas || "-")}</div>
+            <div>${escapeHtmlVerify(data.semester || "-")} &bull; ${escapeHtmlVerify(data.tahunAjaran || "-")}</div>
+            <div style="margin-top: 12px; font-size: 12px; color: var(--text-muted);">Rapor ini tercatat valid di sistem SIAKAD.</div>
+          `;
+        } else {
+          iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color: var(--accent-danger);"></i>';
+          titleEl.textContent = "Token tidak valid";
+          detailEl.textContent = "Rapor ini tidak tercatat atau tautan verifikasi sudah tidak berlaku.";
+        }
+      } catch (e) {
+        iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-warning);"></i>';
+        titleEl.textContent = "Verifikasi gagal";
+        detailEl.textContent = "Tidak dapat menghubungi server verifikasi saat ini.";
+      }
+    }
+
+    function escapeHtmlVerify(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener("DOMContentLoaded", runVerification);
+  </script>
+</body>
+</html>

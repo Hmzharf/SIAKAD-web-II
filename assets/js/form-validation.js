@@ -3,7 +3,7 @@
  * Validasi form Client-Side interaktif (NISN, Nama, Telepon, Alamat) dengan real-time feedback
  */
 
-document.addEventListener("DOMContentLoaded", () => {
+onReady(() => {
   const form = document.getElementById("addStudentForm");
   if (!form) return;
 
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (alamatInput) alamatInput.addEventListener("input", () => validateAlamat(alamatInput));
 
   // Handle Form Submit
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const isNisnValid = validateNisn(nisnInput);
@@ -35,9 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const isAlamatValid = validateAlamat(alamatInput);
 
     if (isNisnValid && isNamaValid && isKelasValid && isJurusanValid && isPhoneValid && isAlamatValid) {
-      // Buat Objek Siswa Baru
       const newStudent = {
-        id: "STD-" + Date.now().toString().slice(-4),
         nisn: nisnInput.value.trim(),
         nama: namaInput.value.trim(),
         gender: genderInput.value,
@@ -45,21 +43,18 @@ document.addEventListener("DOMContentLoaded", () => {
         jurusan: jurusanInput.value,
         no_hp: noHpInput.value.trim(),
         alamat: alamatInput.value.trim(),
-        status: document.getElementById("inputStatus") ? document.getElementById("inputStatus").value : "Aktif",
-        nilaiRataRata: 80.0
+        status: document.getElementById("inputStatus") ? document.getElementById("inputStatus").value : "Aktif"
       };
 
-      // Simpan ke LocalStorage
-      const students = getStudentsData();
-      students.unshift(newStudent);
-      saveStudentsData(students);
-
-      showToast("Data siswa baru berhasil ditambahkan!", "success");
-
-      // Redirect kembali ke halaman Data Master setelah 1 detik
-      setTimeout(() => {
-        window.location.href = "data-master.html";
-      }, 1000);
+      try {
+        await apiPost("/api/siswa", newStudent);
+        showToast("Data siswa baru berhasil ditambahkan!", "success");
+        setTimeout(() => {
+          window.location.href = "data-master.html";
+        }, 1000);
+      } catch (err) {
+        showToast(err.message || "Gagal menambahkan data siswa!", "danger");
+      }
     } else {
       showToast("Terdapat kolom yang belum valid. Mohon periksa kembali!", "danger");
     }

@@ -6,15 +6,10 @@
   <title>Tambah Guru Baru - SIAKAD Admin Panel</title>
   <!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261218j-hidebtn">
 </head>
 <body>
-  <!-- Ambient Background Orbs -->
-  <div class="bg-glow-orb orb-1"></div>
-  <div class="bg-glow-orb orb-2"></div>
-  <div class="bg-glow-orb orb-3"></div>
-
-  <div class="app-layout">
+<div class="app-layout">
     <!-- =====================================================================
          SIDEBAR NAVIGATION
          ===================================================================== -->
@@ -83,8 +78,26 @@
             <span>Laporan & Rapor</span>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="pengampu.html" class="nav-link">
+            <i class="fa-solid fa-chalkboard"></i>
+            <span>Penugasan Mengajar</span>
+          </a>
+        </li>
 
         <li class="menu-category">Sistem</li>
+        <li class="nav-item">
+          <a href="data-user.html" class="nav-link">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>Manajemen Akun</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="log-aktivitas.html" class="nav-link">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Log Aktivitas</span>
+          </a>
+        </li>
         <li class="nav-item">
           <a href="../index.html" class="nav-link" id="btnLogout">
             <i class="fa-solid fa-right-from-bracket"></i>
@@ -272,9 +285,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/api.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/main.js?v=20261218j-hidebtn"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
+    onReady(() => {
       const form = document.getElementById("addNewTeacherPageForm");
       if (!form) return;
 
@@ -324,7 +338,7 @@
         else setOk(noHpInput);
       });
 
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const nip = nipInput.value.trim();
@@ -360,7 +374,6 @@
         }
 
         const newTeacher = {
-          id: "TCH-" + Date.now().toString().slice(-4),
           nip,
           nama,
           gender,
@@ -371,15 +384,15 @@
           kepegawaian: "Aktif"
         };
 
-        const teachers = getTeachersData();
-        teachers.unshift(newTeacher);
-        saveTeachersData(teachers);
-
-        showToast("Data Guru baru berhasil disimpan ke sistem!", "success");
-
-        setTimeout(() => {
-          window.location.href = "data-guru.html";
-        }, 800);
+        try {
+          await apiPost("/api/guru", newTeacher);
+          showToast("Data Guru baru berhasil disimpan ke sistem!", "success");
+          setTimeout(() => {
+            window.location.href = "data-guru.html";
+          }, 800);
+        } catch (err) {
+          showToast(err.message || "Gagal menyimpan data guru!", "danger");
+        }
       });
     });
   </script>

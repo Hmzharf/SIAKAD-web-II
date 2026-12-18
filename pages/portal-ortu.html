@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Orang Tua - SIAKAD</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261218j-hidebtn">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h2>SIAKAD SMK</h2>
+          <span>Portal Orang Tua</span>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Menu Utama</li>
+        <li class="nav-item">
+          <a href="portal-ortu.html" class="nav-link active">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span>Portal Anak</span>
+          </a>
+        </li>
+
+        <li class="menu-category">Sistem</li>
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link" id="btnLogout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Keluar Sistem</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar">OT</div>
+          <div class="user-info">
+            <div class="user-name">Orang Tua</div>
+            <div class="user-role">Wali Murid</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button class="btn-sidebar-toggle" id="sidebarToggleBtn" title="Buka/Tutup Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="academic-badge">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>T.A 2026/2027 &bull; Semester Ganjil</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-actions">
+            <a href="../index.html" class="btn-icon-action" title="Keluar">
+              <i class="fa-solid fa-power-off"></i>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Perkembangan Anak</h1>
+            <p>Pantau nilai rapor dan rekap kehadiran anak Anda di sekolah.</p>
+          </div>
+          <div class="page-actions">
+            <select id="anakPicker" class="form-control" style="display: none; max-width: 260px;"></select>
+          </div>
+        </div>
+
+        <div id="earlyWarningPanel" class="early-warning-band" style="display: none;">
+          <div class="early-warning-heading">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Perlu Perhatian</span>
+          </div>
+          <div id="earlyWarningList" class="early-warning-list"></div>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom: 24px;">
+          <div class="glass-card stat-card">
+            <div class="stat-icon cyan">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Rata-Rata Nilai</div>
+              <div class="stat-value" id="ortuStatRataRata">--</div>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon success">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Persentase Hadir</div>
+              <div class="stat-value" id="ortuStatHadir">--</div>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon warning">
+              <i class="fa-solid fa-user-clock"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">Alpa (30 Hari Terakhir)</div>
+              <div class="stat-value" id="ortuStatAlpa">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding: 0; overflow: hidden;">
+          <div class="card-header-clean" style="padding: 20px 24px; margin-bottom: 0;">
+            <div class="card-title-wrap">
+              <h3>Nilai Rapor</h3>
+              <span id="ortuNamaAnak"></span>
+            </div>
+          </div>
+          <div class="table-responsive" style="padding: 12px 24px 24px;">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  <th>Tugas</th>
+                  <th>UTS</th>
+                  <th>UAS</th>
+                  <th>Nilai Akhir</th>
+                  <th>Predikat</th>
+                </tr>
+              </thead>
+              <tbody id="ortuNilaiTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="main-footer">
+        <div>&copy; 2026 <strong>SIAKAD SMK Unggul</strong> - Sistem Informasi Akademik Sekolah.</div>
+        <div>Portal Orang Tua</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/main.js?v=20261218j-hidebtn"></script>
+  <script src="../assets/js/portal-ortu.js?v=20261218j-hidebtn"></script>
+</body>
+</html>

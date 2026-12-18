@@ -6,98 +6,123 @@
   <title>Login Admin - SIAKAD Sekolah</title>
   <!-- Font Awesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218j-hidebtn">
 </head>
 <body class="login-body">
-  <!-- Ambient Glassmorphic Orbs -->
-  <div class="bg-glow-orb orb-1"></div>
-  <div class="bg-glow-orb orb-2"></div>
-  <div class="bg-glow-orb orb-3"></div>
-
-  <!-- Login Card Container -->
-  <div class="login-card">
-    <div class="login-header">
-      <div class="login-logo">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-      <h2>SIAKAD SMK</h2>
-      <p>Portal Manajemen Akademik Terpadu (Client-Side)</p>
-    </div>
-
-    <!-- Login Form -->
-    <form id="loginForm" novalidate>
-      <div class="form-group">
-        <label class="form-label" for="loginUsername">
-          Nama Pengguna / NIP
-        </label>
-        <div style="position: relative;">
-          <i class="fa-solid fa-user" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
-          <input 
-            type="text" 
-            id="loginUsername" 
-            class="form-control" 
-            placeholder="Masukkan username atau NIP..." 
-            style="padding-left: 44px;"
-            value="admin"
-            required
-          >
+  <div class="login-shell">
+    <aside class="login-identity">
+      <div class="login-identity-inner">
+        <div class="login-identity-mark">
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
+        <h1>SIAKAD SMK</h1>
+        <p>Portal Manajemen Akademik Terpadu</p>
+        <div class="login-identity-foot">Tahun Ajaran 2026/2027</div>
       </div>
+    </aside>
 
-      <div class="form-group">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <label class="form-label" for="loginPassword">Kata Sandi</label>
-          <a href="#" onclick="alert('Untuk demo akun, silakan gunakan kredensial default: admin / password123'); return false;" style="font-size: 11.5px; color: var(--accent-cyan); text-decoration: none;">
-            Lupa Sandi?
-          </a>
+    <main class="login-main">
+      <div class="login-card">
+        <div class="login-header">
+          <h2>Masuk ke Akun</h2>
+          <p>Gunakan kredensial Anda untuk mengakses portal sesuai peran (admin, guru, siswa, atau orang tua).</p>
         </div>
-        <div style="position: relative;">
-          <i class="fa-solid fa-lock" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
-          <input 
-            type="password" 
-            id="loginPassword" 
-            class="form-control" 
-            placeholder="Masukkan kata sandi..." 
-            style="padding-left: 44px; padding-right: 44px;"
-            value="password123"
-            required
-          >
-          <button type="button" id="togglePasswordBtn" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;">
-            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">
+              Nama Pengguna / NIP / NISN
+            </label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input
+                type="text"
+                id="loginUsername"
+                class="form-control"
+                placeholder="Masukkan username, NIP, atau NISN..."
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Kata Sandi</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control"
+                placeholder="Masukkan kata sandi..."
+                required
+              >
+              <button type="button" id="togglePasswordBtn" class="input-icon-btn">
+                <i class="fa-solid fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-remember-row">
+            <label>
+              <input type="checkbox" id="rememberMe" checked>
+              Ingat Saya di Peramban Ini
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk
           </button>
+        </form>
+      </div>
+
+      <!-- Demo Credentials Helper -->
+      <div class="login-demo-box">
+        <div class="login-demo-box-title">
+          <i class="fa-solid fa-circle-info"></i> Akun Demo (Penguji / Dosen)
         </div>
+        <div class="login-demo-grid" id="demoAccountGrid"></div>
       </div>
-
-      <div style="display: flex; align-items: center; justify-content: space-between; margin: 18px 0 24px;">
-        <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer;">
-          <input type="checkbox" id="rememberMe" checked style="accent-color: var(--accent-cyan);">
-          Ingat Saya di Peramban Ini
-        </label>
-      </div>
-
-      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">
-        <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Dashboard
-      </button>
-    </form>
-
-    <!-- Demo Credentials Helper Card -->
-    <div style="margin-top: 24px; padding: 14px 16px; background: rgba(76, 201, 240, 0.08); border: 1px solid rgba(76, 201, 240, 0.2); border-radius: 8px; font-size: 12px; color: var(--text-secondary);">
-      <div style="font-weight: 700; color: var(--accent-cyan); margin-bottom: 4px;">
-        <i class="fa-solid fa-circle-info"></i> Akun Demo Penguji / Dosen:
-      </div>
-      <div>Username: <strong style="color: #fff;">admin</strong></div>
-      <div>Password: <strong style="color: #fff;">password123</strong></div>
-    </div>
+    </main>
   </div>
 
   <!-- Scripts -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js?v=20261218j-hidebtn"></script>
+  <script src="assets/js/main.js?v=20261218j-hidebtn"></script>
   <script>
+    const DEMO_ACCOUNTS = [
+      { role: "Admin", icon: "fa-user-shield", username: "admin", password: "password123" },
+      { role: "Guru", icon: "fa-chalkboard-user", username: "198503152010011002", password: "guru123" },
+      { role: "Siswa", icon: "fa-user-graduate", username: "0051234501", password: "siswa123" },
+      { role: "Orang Tua", icon: "fa-user-group", username: "orangtua1", password: "ortu123" },
+    ];
+
     document.addEventListener("DOMContentLoaded", () => {
       const loginForm = document.getElementById("loginForm");
       const togglePasswordBtn = document.getElementById("togglePasswordBtn");
       const passwordInput = document.getElementById("loginPassword");
+      const usernameInput = document.getElementById("loginUsername");
       const eyeIcon = document.getElementById("eyeIcon");
+
+      // Render demo account cards
+      const demoGrid = document.getElementById("demoAccountGrid");
+      if (demoGrid) {
+        demoGrid.innerHTML = DEMO_ACCOUNTS.map((acc, i) => `
+          <button type="button" class="login-demo-item" data-demo-index="${i}">
+            <i class="fa-solid ${acc.icon}"></i>
+            <span class="login-demo-item-role">${acc.role}</span>
+            <span class="login-demo-item-cred">${acc.username} / ${acc.password}</span>
+          </button>
+        `).join("");
+        demoGrid.querySelectorAll("[data-demo-index]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const acc = DEMO_ACCOUNTS[Number(btn.getAttribute("data-demo-index"))];
+            usernameInput.value = acc.username;
+            passwordInput.value = acc.password;
+            showToast(`Kredensial ${acc.role} diisi otomatis. Klik Masuk untuk lanjut.`, "success");
+          });
+        });
+      }
 
       // Show/Hide Password
       if (togglePasswordBtn && passwordInput) {
@@ -116,9 +141,9 @@
 
       // Handle Submit Login
       if (loginForm) {
-        loginForm.addEventListener("submit", (e) => {
+        loginForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const username = document.getElementById("loginUsername").value.trim();
+          const username = usernameInput.value.trim();
           const password = passwordInput.value;
 
           if (username === "" || password === "") {
@@ -126,14 +151,14 @@
             return;
           }
 
-          // Validasi Kredensial Mock
-          if (username === "admin" && password === "password123") {
-            showToast("Autentikasi berhasil! Mengalihkan ke dashboard...", "success");
+          try {
+            const { user } = await apiPost("/api/auth/login", { username, password });
+            showToast("Autentikasi berhasil! Mengalihkan...", "success");
             setTimeout(() => {
-              window.location.href = "pages/dashboard.html";
+              window.location.href = ROLE_HOME[user.role] || "pages/dashboard.html";
             }, 800);
-          } else {
-            showToast("Username atau kata sandi tidak valid!", "danger");
+          } catch (err) {
+            showToast(err.message || "Username atau kata sandi tidak valid!", "danger");
           }
         });
       }

@@ -5,278 +5,6 @@
  */
 
 // ==========================================================================
-// 1. MOCK DATA AWAL (SISWA, GURU, KELAS)
-// ==========================================================================
-
-const DEFAULT_STUDENTS = [
-  {
-    id: "STD-001",
-    nisn: "0051234501",
-    nama: "Muhammad Fadhil Pratama",
-    gender: "L",
-    kelas: "XII RPL 1",
-    jurusan: "Rekayasa Perangkat Lunak",
-    no_hp: "081234567890",
-    alamat: "Jl. Merdeka No. 45, Bandung",
-    status: "Aktif",
-    nilaiRataRata: 88.5
-  },
-  {
-    id: "STD-002",
-    nisn: "0051234502",
-    nama: "Adinda Putri Maharani",
-    gender: "P",
-    kelas: "XII RPL 1",
-    jurusan: "Rekayasa Perangkat Lunak",
-    no_hp: "081398765432",
-    alamat: "Jl. Dago Atas No. 12, Bandung",
-    status: "Aktif",
-    nilaiRataRata: 92.4
-  },
-  {
-    id: "STD-003",
-    nisn: "0061234503",
-    nama: "Rian Hidayat Santoso",
-    gender: "L",
-    kelas: "XI TKJ 2",
-    jurusan: "Teknik Komputer & Jaringan",
-    no_hp: "085678912345",
-    alamat: "Jl. Cihampelas No. 88, Bandung",
-    status: "Aktif",
-    nilaiRataRata: 84.0
-  },
-  {
-    id: "STD-004",
-    nisn: "0061234504",
-    nama: "Siti Nurhaliza Zahra",
-    gender: "P",
-    kelas: "XI TKJ 2",
-    jurusan: "Teknik Komputer & Jaringan",
-    no_hp: "082145678901",
-    alamat: "Jl. Buah Batu No. 104, Bandung",
-    status: "Aktif",
-    nilaiRataRata: 89.2
-  },
-  {
-    id: "STD-005",
-    nisn: "0071234505",
-    nama: "Bagas Arya Permana",
-    gender: "L",
-    kelas: "X MM 1",
-    jurusan: "Multimedia / DKV",
-    no_hp: "087812345678",
-    alamat: "Jl. Setiabudhi No. 20, Bandung",
-    status: "Aktif",
-    nilaiRataRata: 79.5
-  },
-  {
-    id: "STD-006",
-    nisn: "0071234506",
-    nama: "Clarissa Aurelia",
-    gender: "P",
-    kelas: "X MM 1",
-    jurusan: "Multimedia / DKV",
-    no_hp: "081987654321",
-    alamat: "Jl. Riau No. 15, Bandung",
-    status: "Nonaktif",
-    nilaiRataRata: 75.0
-  }
-];
-
-const DEFAULT_TEACHERS = [
-  {
-    id: "TCH-001",
-    nip: "198503152010011002",
-    nama: "Drs. Bambang Sudarsono, M.Kom",
-    gender: "L",
-    mapel: "Pemrograman Web & Perangkat Bergerak",
-    no_hp: "081223344556",
-    email: "bambang.sudarsono@smkunggul.sch.id",
-    status: "PNS",
-    kepegawaian: "Aktif"
-  },
-  {
-    id: "TCH-002",
-    nip: "199008222015022004",
-    nama: "Siti Rahmawati, S.Pd., M.T.",
-    gender: "P",
-    mapel: "Basis Data & Cloud Computing",
-    no_hp: "081334455667",
-    email: "siti.rahmawati@smkunggul.sch.id",
-    status: "PNS",
-    kepegawaian: "Aktif"
-  },
-  {
-    id: "TCH-003",
-    nip: "198811042014031001",
-    nama: "Ahmad Fauzi, S.T.",
-    gender: "L",
-    mapel: "Administrasi Infrastruktur Jaringan (AIJ)",
-    no_hp: "085645566778",
-    email: "ahmad.fauzi@smkunggul.sch.id",
-    status: "PPPK",
-    kepegawaian: "Aktif"
-  },
-  {
-    id: "TCH-004",
-    nip: "199304192019012003",
-    nama: "Nurul Hidayati, M.Pd.",
-    gender: "P",
-    mapel: "Bahasa Inggris Komunikasi Bisnis",
-    no_hp: "082156677889",
-    email: "nurul.hidayati@smkunggul.sch.id",
-    status: "PPPK",
-    kepegawaian: "Aktif"
-  },
-  {
-    id: "TCH-005",
-    nip: "198201202008011005",
-    nama: "Ir. Hendra Gunawan, M.T.",
-    gender: "L",
-    mapel: "Pemrograman Berorientasi Objek (PBO)",
-    no_hp: "087867788990",
-    email: "hendra.gunawan@smkunggul.sch.id",
-    status: "PNS",
-    kepegawaian: "Aktif"
-  },
-  {
-    id: "TCH-006",
-    nip: "199507122021022005",
-    nama: "Dewi Anggraini, S.Sn.",
-    gender: "P",
-    mapel: "Desain Grafis Percetakan & Animasi 2D",
-    no_hp: "081978899001",
-    email: "dewi.anggraini@smkunggul.sch.id",
-    status: "Honorer",
-    kepegawaian: "Aktif"
-  }
-];
-
-const DEFAULT_CLASSES = [
-  {
-    id: "KLS-001",
-    kode: "XII-RPL-1",
-    nama: "XII RPL 1",
-    tingkat: "XII",
-    jurusan: "Rekayasa Perangkat Lunak",
-    waliKelas: "Drs. Bambang Sudarsono, M.Kom",
-    jumlahSiswa: 36,
-    kapasitas: 36,
-    ruangan: "Lab RPL 1 (Gd. B Lt. 2)"
-  },
-  {
-    id: "KLS-002",
-    kode: "XII-RPL-2",
-    nama: "XII RPL 2",
-    tingkat: "XII",
-    jurusan: "Rekayasa Perangkat Lunak",
-    waliKelas: "Ir. Hendra Gunawan, M.T.",
-    jumlahSiswa: 35,
-    kapasitas: 36,
-    ruangan: "Lab RPL 2 (Gd. B Lt. 2)"
-  },
-  {
-    id: "KLS-003",
-    kode: "XI-TKJ-1",
-    nama: "XI TKJ 1",
-    tingkat: "XI",
-    jurusan: "Teknik Komputer & Jaringan",
-    waliKelas: "Ahmad Fauzi, S.T.",
-    jumlahSiswa: 34,
-    kapasitas: 36,
-    ruangan: "Lab Jaringan (Gd. C Lt. 1)"
-  },
-  {
-    id: "KLS-004",
-    kode: "XI-TKJ-2",
-    nama: "XI TKJ 2",
-    tingkat: "XI",
-    jurusan: "Teknik Komputer & Jaringan",
-    waliKelas: "Siti Rahmawati, S.Pd., M.T.",
-    jumlahSiswa: 36,
-    kapasitas: 36,
-    ruangan: "Lab Server (Gd. C Lt. 2)"
-  },
-  {
-    id: "KLS-005",
-    kode: "X-MM-1",
-    nama: "X MM 1",
-    tingkat: "X",
-    jurusan: "Multimedia / DKV",
-    waliKelas: "Dewi Anggraini, S.Sn.",
-    jumlahSiswa: 35,
-    kapasitas: 36,
-    ruangan: "Studio Multimedia (Gd. D Lt. 1)"
-  },
-  {
-    id: "KLS-006",
-    kode: "X-RPL-1",
-    nama: "X RPL 1",
-    tingkat: "X",
-    jurusan: "Rekayasa Perangkat Lunak",
-    waliKelas: "Nurul Hidayati, M.Pd.",
-    jumlahSiswa: 36,
-    kapasitas: 36,
-    ruangan: "Ruang Teori 102 (Gd. A Lt. 1)"
-  }
-];
-
-// ==========================================================================
-// 2. HELPER LOCALSTORAGE ACCESSORS
-// ==========================================================================
-
-function getStudentsData() {
-  const data = localStorage.getItem("siakad_students");
-  if (!data) {
-    localStorage.setItem("siakad_students", JSON.stringify(DEFAULT_STUDENTS));
-    return DEFAULT_STUDENTS;
-  }
-  try {
-    return JSON.parse(data);
-  } catch (e) {
-    return DEFAULT_STUDENTS;
-  }
-}
-
-function saveStudentsData(students) {
-  localStorage.setItem("siakad_students", JSON.stringify(students));
-}
-
-function getTeachersData() {
-  const data = localStorage.getItem("siakad_teachers");
-  if (!data) {
-    localStorage.setItem("siakad_teachers", JSON.stringify(DEFAULT_TEACHERS));
-    return DEFAULT_TEACHERS;
-  }
-  try {
-    return JSON.parse(data);
-  } catch (e) {
-    return DEFAULT_TEACHERS;
-  }
-}
-
-function saveTeachersData(teachers) {
-  localStorage.setItem("siakad_teachers", JSON.stringify(teachers));
-}
-
-function getClassesData() {
-  const data = localStorage.getItem("siakad_classes");
-  if (!data) {
-    localStorage.setItem("siakad_classes", JSON.stringify(DEFAULT_CLASSES));
-    return DEFAULT_CLASSES;
-  }
-  try {
-    return JSON.parse(data);
-  } catch (e) {
-    return DEFAULT_CLASSES;
-  }
-}
-
-function saveClassesData(classes) {
-  localStorage.setItem("siakad_classes", JSON.stringify(classes));
-}
-
-// ==========================================================================
 // 3. TOAST NOTIFICATION
 // ==========================================================================
 
@@ -318,11 +46,9 @@ function showToast(message, type = "success") {
 // 4. INISIALISASI & SIDEBAR MOBILE DRAWER
 // ==========================================================================
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Inisialisasi Mock Data jika belum ada
-  getStudentsData();
-  getTeachersData();
-  getClassesData();
+document.addEventListener("DOMContentLoaded", async () => {
+  const user = await guardPageAccess();
+  if (!user) return;
 
   // Setup Mobile Drawer & Backdrop
   setupMobileDrawer();
@@ -332,7 +58,234 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Setup tombol logout
   setupLogoutButton();
+
+  // Setup navigasi AJAX sidebar (tanpa reload penuh)
+  initAjaxNav();
 });
+
+// ==========================================================================
+// 5. NAVIGASI AJAX (Sidebar) - Ganti konten halaman tanpa reload penuh
+// ==========================================================================
+
+// Jalankan fn segera jika dokumen sudah siap, atau tunggu DOMContentLoaded
+// jika belum. Dipakai oleh script khusus tiap halaman agar tetap berjalan
+// saat di-load ulang via navigasi AJAX (DOMContentLoaded hanya terjadi sekali).
+function onReady(fn) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fn);
+  } else {
+    fn();
+  }
+}
+
+let ajaxNavInFlight = false;
+const AJAX_SKIP_SCRIPT_SRC = ["/assets/js/api.js", "/assets/js/main.js"];
+
+function initAjaxNav() {
+  const sidebar = document.querySelector(".sidebar");
+  if (!sidebar) return;
+
+  sidebar.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+    const link = e.target.closest(".nav-link");
+    if (!link || link.id === "btnLogout") return;
+    if (link.target && link.target !== "_self") return;
+
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || /^[a-z]+:/i.test(href)) return;
+    if (!href.endsWith(".html")) return;
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (targetUrl.origin !== window.location.origin) return;
+
+    e.preventDefault();
+    if (targetUrl.pathname === window.location.pathname) return;
+
+    const targetFile = targetUrl.pathname.split("/").pop();
+    const allowedRoles = NAV_RULES[targetFile];
+    if (allowedRoles && window.currentUser && !allowedRoles.includes(window.currentUser.role)) {
+      window.location.href = targetUrl.href;
+      return;
+    }
+
+    navigateToPage(targetUrl.href);
+  });
+
+  window.addEventListener("popstate", () => {
+    navigateToPage(window.location.href, { skipPush: true });
+  });
+}
+
+async function navigateToPage(url, opts = {}) {
+  if (ajaxNavInFlight) {
+    window.location.href = url;
+    return;
+  }
+  ajaxNavInFlight = true;
+  document.body.classList.add("ajax-loading");
+
+  try {
+    const res = await fetch(url, { credentials: "same-origin" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+
+    const newMain = doc.querySelector("main.content-area");
+    const currentMain = document.querySelector("main.content-area");
+    if (!newMain || !currentMain) throw new Error("Elemen .content-area tidak ditemukan");
+
+    currentMain.replaceWith(newMain);
+
+    const newFooter = doc.querySelector(".main-footer");
+    const currentFooter = document.querySelector(".main-footer");
+    if (newFooter && currentFooter) currentFooter.replaceWith(newFooter);
+
+    document.querySelectorAll("body > .modal-overlay").forEach((m) => m.remove());
+    doc.querySelectorAll("body > .modal-overlay").forEach((m) => document.body.appendChild(m));
+
+    document.title = doc.title;
+    if (!opts.skipPush) history.pushState({ ajaxNav: true }, "", url);
+
+    highlightActiveMenu();
+    window.scrollTo(0, 0);
+    if (window.innerWidth <= 992) {
+      document.querySelector(".sidebar")?.classList.remove("mobile-active");
+      document.querySelector(".sidebar-backdrop")?.classList.remove("active");
+      document.body.classList.remove("sidebar-open-locked");
+    }
+
+    await runPageScripts(doc);
+  } catch (err) {
+    console.error("Navigasi AJAX gagal, memuat ulang halaman penuh:", err);
+    window.location.href = url;
+    return;
+  } finally {
+    ajaxNavInFlight = false;
+    document.body.classList.remove("ajax-loading");
+  }
+}
+
+async function runPageScripts(doc) {
+  const scripts = Array.from(doc.body.querySelectorAll("script"));
+  for (const oldScript of scripts) {
+    const src = oldScript.getAttribute("src");
+    if (src && AJAX_SKIP_SCRIPT_SRC.some((skip) => src.includes(skip))) continue;
+
+    const newScript = document.createElement("script");
+    if (src) {
+      newScript.src = src;
+      await new Promise((resolve) => {
+        newScript.onload = resolve;
+        newScript.onerror = resolve;
+        document.body.appendChild(newScript);
+      });
+    } else {
+      newScript.textContent = oldScript.textContent;
+      document.body.appendChild(newScript);
+    }
+  }
+}
+
+// ==========================================================================
+// 0. ROLE-BASED ACCESS GUARD
+// ==========================================================================
+
+const NAV_RULES = {
+  "dashboard.html": ["admin", "guru"],
+  "data-master.html": ["admin", "guru"],
+  "data-guru.html": ["admin"],
+  "data-kelas.html": ["admin", "guru"],
+  "form.html": ["admin"],
+  "form-guru.html": ["admin"],
+  "form-kelas.html": ["admin"],
+  "laporan.html": ["admin", "guru", "siswa"],
+  "portal-ortu.html": ["orangtua"],
+  "log-aktivitas.html": ["admin"],
+  "data-user.html": ["admin"],
+  "pengampu.html": ["admin"]
+};
+
+function currentPageFile() {
+  return window.location.pathname.split("/").pop() || "index.html";
+}
+
+async function guardPageAccess() {
+  const user = await getCurrentUser();
+  const loginPath = window.location.pathname.includes("/pages/") ? "../index.html" : "index.html";
+  const onLoginPage = currentPageFile() === "index.html";
+
+  if (onLoginPage) {
+    // Halaman login tidak boleh redirect ke dirinya sendiri (pernah menyebabkan reload tanpa henti).
+    if (user) {
+      window.location.href = ROLE_HOME[user.role] || "pages/dashboard.html";
+    }
+    return null;
+  }
+
+  if (!user) {
+    window.location.href = loginPath;
+    return null;
+  }
+
+  const page = currentPageFile();
+  const allowedRoles = NAV_RULES[page];
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    const home = ROLE_HOME[user.role] || "dashboard.html";
+    const prefix = window.location.pathname.includes("/pages/") ? "../" : "";
+    window.location.href = prefix + home;
+    return null;
+  }
+
+  window.currentUser = user;
+  filterSidebarForRole(user.role);
+  renderSidebarUserCard(user);
+  return user;
+}
+
+const ROLE_LABELS = { admin: "Super Admin", guru: "Guru", siswa: "Siswa", orangtua: "Wali Murid" };
+const BRAND_SUBTITLES = { admin: "Admin Portal", guru: "Portal Guru", siswa: "Portal Siswa", orangtua: "Portal Orang Tua" };
+
+function renderSidebarUserCard(user) {
+  const nameEl = document.querySelector(".sidebar-footer .user-name");
+  const roleEl = document.querySelector(".sidebar-footer .user-role");
+  const avatarEl = document.querySelector(".sidebar-footer .user-avatar");
+  const brandSubtitleEl = document.querySelector(".sidebar-brand .brand-text span");
+  const displayName = user.nama || user.username;
+
+  if (brandSubtitleEl) brandSubtitleEl.textContent = BRAND_SUBTITLES[user.role] || "";
+  if (nameEl) nameEl.textContent = displayName;
+  if (roleEl) roleEl.textContent = ROLE_LABELS[user.role] || user.role;
+  if (avatarEl) {
+    const initials = displayName
+      .split(" ")
+      .map((w) => w[0])
+      .filter(Boolean)
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+    avatarEl.textContent = initials || "?";
+  }
+}
+
+function filterSidebarForRole(role) {
+  const navLinks = document.querySelectorAll(".nav-link");
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!href) return;
+    const linkFile = href.split("/").pop();
+    const allowedRoles = NAV_RULES[linkFile];
+    if (allowedRoles && !allowedRoles.includes(role)) {
+      const li = link.closest("li");
+      (li || link).style.display = "none";
+    }
+  });
+}
 
 function setupMobileDrawer() {
   const sidebar = document.querySelector(".sidebar");
@@ -442,9 +395,10 @@ function highlightActiveMenu() {
 function setupLogoutButton() {
   const logoutBtn = document.getElementById("btnLogout");
   if (logoutBtn) {
-    logoutBtn.addEventListener("click", (e) => {
+    logoutBtn.addEventListener("click", async (e) => {
       e.preventDefault();
       if (confirm("Apakah Anda yakin ingin keluar dari sistem SIAKAD?")) {
+        await apiPost("/api/auth/logout", {});
         // Redirect ke login index.html
         if (window.location.pathname.includes("/pages/")) {
           window.location.href = "../index.html";

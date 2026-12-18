@@ -1,21 +1,45 @@
 /**
  * SIAKAD ADMIN PANEL - DATA KELAS SCRIPT
- * CRUD Interaktif Rombongan Belajar (Search, Filter, Modal Tambah, Edit, Hapus dengan LocalStorage)
+ * CRUD via REST API backend (SQLite). Guru hanya bisa melihat (read-only).
  */
 
 let currentDeleteClassId = null;
+let allClassesCache = [];
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderClassTable();
+onReady(async () => {
+  if (!window.currentUser) return;
+  await loadAndRenderClasses();
   setupClassFilters();
-  setupClassModals();
+  if (window.currentUser.role === "admin") {
+    setupClassModals();
+  } else {
+    hideClassWriteControls();
+  }
 });
 
+function hideClassWriteControls() {
+  const ids = ["btnOpenAddClassModal", "btnTambahKelasHeader", "btnTambahKelasBaru"];
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+}
+
+async function loadAndRenderClasses() {
+  const rows = await apiGet("/api/kelas");
+  allClassesCache = rows.map(r => ({
+    id: r.id, kode: r.kode, nama: r.nama, tingkat: r.tingkat, jurusan: r.jurusan,
+    waliKelas: r.wali_kelas, jumlahSiswa: r.jumlah_siswa, kapasitas: r.kapasitas, ruangan: r.ruangan
+  }));
+  renderClassTable(allClassesCache);
+}
+
 // Render Data Tabel Kelas
-function renderClassTable(dataToRender = null) {
-  const classes = dataToRender || getClassesData();
+function renderClassTable(dataToRender) {
+  const classes = dataToRender || allClassesCache;
   const tableBody = document.getElementById("classTableBody");
   const totalCountEl = document.getElementById("totalClassCount");
+  const isAdmin = window.currentUser && window.currentUser.role === "admin";
 
   if (!tableBody) return;
 
@@ -47,23 +71,7 @@ function renderClassTable(dataToRender = null) {
       ? `<span class="badge badge-danger">${cls.jumlahSiswa} / ${cls.kapasitas} (Penuh)</span>`
       : `<span class="badge badge-success">${cls.jumlahSiswa} / ${cls.kapasitas} Siswa</span>`;
 
-    return `
-      <tr>
-        <td style="font-weight: 600; color: var(--text-muted); width: 40px;">${index + 1}</td>
-        <td>
-          <div style="font-weight: 700; color: #fff; font-size: 15px;">${escapeHtml(cls.nama)}</div>
-          <div style="font-size: 11.5px; color: var(--text-muted);">Kode: ${escapeHtml(cls.kode || cls.id)}</div>
-        </td>
-        <td>${tingkatBadge}</td>
-        <td>
-          <div style="font-weight: 600; color: var(--text-secondary);">${escapeHtml(cls.jurusan)}</div>
-          <div style="font-size: 11.5px; color: var(--text-muted);"><i class="fa-solid fa-door-open"></i> ${escapeHtml(cls.ruangan || "-")}</div>
-        </td>
-        <td>
-          <div style="font-weight: 600; color: #fff;"><i class="fa-solid fa-user-tie" style="color: var(--accent-cyan); margin-right: 6px;"></i>${escapeHtml(cls.waliKelas)}</div>
-        </td>
-        <td>${capacityBadge}</td>
-        <td>
+    const actionButtons = isAdmin ? `
           <div class="action-buttons">
             <button class="btn-action edit" title="Edit Data Kelas" onclick="openEditClassModal('${cls.id}')">
               <i class="fa-solid fa-pen-to-square"></i>
@@ -71,8 +79,25 @@ function renderClassTable(dataToRender = null) {
             <button class="btn-action delete" title="Hapus Data Kelas" onclick="confirmDeleteClass('${cls.id}')">
               <i class="fa-solid fa-trash-can"></i>
             </button>
-          </div>
+          </div>` : `<span style="color: var(--text-muted); font-size: 12px;">Lihat saja</span>`;
+
+    return `
+      <tr>
+        <td data-label="No" style="font-weight: 600; color: var(--text-muted); width: 40px;">${index + 1}</td>
+        <td data-label="Nama Kelas">
+          <div style="font-weight: 700; color: #fff; font-size: 15px;">${escapeHtml(cls.nama)}</div>
+          <div style="font-size: 11.5px; color: var(--text-muted);">Kode: ${escapeHtml(cls.kode || cls.id)}</div>
         </td>
+        <td data-label="Tingkat">${tingkatBadge}</td>
+        <td data-label="Jurusan & Ruangan">
+          <div style="font-weight: 600; color: var(--text-secondary);">${escapeHtml(cls.jurusan)}</div>
+          <div style="font-size: 11.5px; color: var(--text-muted);"><i class="fa-solid fa-door-open"></i> ${escapeHtml(cls.ruangan || "-")}</div>
+        </td>
+        <td data-label="Wali Kelas">
+          <div style="font-weight: 600; color: #fff;"><i class="fa-solid fa-user-tie" style="color: var(--accent-cyan); margin-right: 6px;"></i>${escapeHtml(cls.waliKelas)}</div>
+        </td>
+        <td data-label="Kapasitas / Siswa">${capacityBadge}</td>
+        <td data-label="Aksi">${actionButtons}</td>
       </tr>
     `;
   }).join("");
@@ -89,10 +114,8 @@ function setupClassFilters() {
     const selectedTingkat = filterTingkat ? filterTingkat.value : "";
     const selectedJurusan = filterJurusan ? filterJurusan.value : "";
 
-    const allClasses = getClassesData();
-
-    const filtered = allClasses.filter(cls => {
-      const matchQuery = cls.nama.toLowerCase().includes(query) || 
+    const filtered = allClassesCache.filter(cls => {
+      const matchQuery = cls.nama.toLowerCase().includes(query) ||
                          cls.waliKelas.toLowerCase().includes(query) ||
                          (cls.ruangan && cls.ruangan.toLowerCase().includes(query));
       const matchTingkat = !selectedTingkat || cls.tingkat === selectedTingkat;
@@ -108,7 +131,7 @@ function setupClassFilters() {
   if (filterJurusan) filterJurusan.addEventListener("change", applyFilters);
 }
 
-// Setup Modal Tambah, Edit & Hapus Kelas
+// Setup Modal Tambah, Edit & Hapus Kelas (admin)
 function setupClassModals() {
   // 1. Modal Tambah Kelas
   const addModal = document.getElementById("addClassModal");
@@ -130,7 +153,7 @@ function setupClassModals() {
   }
 
   if (addForm) {
-    addForm.addEventListener("submit", (e) => {
+    addForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nama = document.getElementById("addNamaKelas").value.trim();
       const tingkat = document.getElementById("addTingkatKelas").value;
@@ -145,24 +168,15 @@ function setupClassModals() {
         return;
       }
 
-      const newClass = {
-        id: "KLS-" + Date.now().toString().slice(-4),
-        kode: nama.replace(/\s+/g, "-").toUpperCase(),
-        nama,
-        tingkat,
-        jurusan,
-        waliKelas,
-        kapasitas,
-        jumlahSiswa,
+      const id = "KLS-" + Date.now().toString().slice(-4);
+      await apiPost("/api/kelas", {
+        id, kode: nama.replace(/\s+/g, "-").toUpperCase(), nama, tingkat, jurusan,
+        wali_kelas: waliKelas, kapasitas, jumlah_siswa: jumlahSiswa,
         ruangan: ruangan || "Ruang Kelas Standar"
-      };
-
-      const classes = getClassesData();
-      classes.unshift(newClass);
-      saveClassesData(classes);
+      });
 
       addModal.classList.remove("active");
-      renderClassTable();
+      await loadAndRenderClasses();
       showToast("Data Rombongan Belajar baru berhasil ditambahkan!", "success");
     });
   }
@@ -180,14 +194,12 @@ function setupClassModals() {
   }
 
   if (btnConfirmDelete && deleteModal) {
-    btnConfirmDelete.addEventListener("click", () => {
+    btnConfirmDelete.addEventListener("click", async () => {
       if (currentDeleteClassId) {
-        let classes = getClassesData();
-        classes = classes.filter(c => c.id !== currentDeleteClassId);
-        saveClassesData(classes);
+        await apiDelete(`/api/kelas/${currentDeleteClassId}`);
         deleteModal.classList.remove("active");
         currentDeleteClassId = null;
-        renderClassTable();
+        await loadAndRenderClasses();
         showToast("Data kelas berhasil dihapus dari sistem.", "danger");
       }
     });
@@ -205,7 +217,7 @@ function setupClassModals() {
   }
 
   if (editForm) {
-    editForm.addEventListener("submit", (e) => {
+    editForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("editClassId").value;
       const nama = document.getElementById("editNamaKelas").value.trim();
@@ -216,32 +228,21 @@ function setupClassModals() {
       const jumlahSiswa = parseInt(document.getElementById("editJumlahSiswaKelas").value) || 0;
       const ruangan = document.getElementById("editRuanganKelas").value.trim();
 
-      let classes = getClassesData();
-      const index = classes.findIndex(c => c.id === id);
-      if (index !== -1) {
-        classes[index] = {
-          ...classes[index],
-          nama,
-          tingkat,
-          jurusan,
-          waliKelas,
-          kapasitas,
-          jumlahSiswa,
-          ruangan
-        };
-        saveClassesData(classes);
-        editModal.classList.remove("active");
-        renderClassTable();
-        showToast("Data kelas berhasil diperbarui!", "success");
-      }
+      const existing = allClassesCache.find(c => c.id === id) || {};
+      await apiPut(`/api/kelas/${id}`, {
+        kode: existing.kode, nama, tingkat, jurusan,
+        wali_kelas: waliKelas, kapasitas, jumlah_siswa: jumlahSiswa, ruangan
+      });
+      editModal.classList.remove("active");
+      await loadAndRenderClasses();
+      showToast("Data kelas berhasil diperbarui!", "success");
     });
   }
 }
 
 // Buka Modal Hapus Kelas
 function confirmDeleteClass(id) {
-  const classes = getClassesData();
-  const cls = classes.find(c => c.id === id);
+  const cls = allClassesCache.find(c => c.id === id);
   if (!cls) return;
 
   currentDeleteClassId = id;
@@ -258,8 +259,7 @@ function confirmDeleteClass(id) {
 
 // Buka Modal Edit Kelas
 function openEditClassModal(id) {
-  const classes = getClassesData();
-  const cls = classes.find(c => c.id === id);
+  const cls = allClassesCache.find(c => c.id === id);
   if (!cls) return;
 
   document.getElementById("editClassId").value = cls.id;
